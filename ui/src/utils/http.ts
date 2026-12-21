@@ -34,7 +34,7 @@ const rawResponseCb = (data: any) => data;
 export const useGqlQuery = (
   key: string[],
   query: DocumentNode,
-  variables: object = {},
+  variables: Record<string, any> = {},
   resultCallback: (dataa: any) => any = rawResponseCb,
   config: object = {}
 ) => {

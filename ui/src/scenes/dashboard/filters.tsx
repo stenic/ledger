@@ -70,8 +70,6 @@ export const Filter = ({
         id={id}
         open={open}
         anchorEl={anchorEl}
-        onResize={undefined}
-        onResizeCapture={undefined}
         placement={"bottom-end"}
       >
         <Box

@@ -3,6 +3,7 @@
 package model
 
 import (
+	"bytes"
 	"fmt"
 	"io"
 	"strconv"
@@ -29,11 +30,17 @@ type Location struct {
 	Name string `json:"name"`
 }
 
+type Mutation struct {
+}
+
 type NewVersion struct {
 	Application string  `json:"application"`
 	Environment string  `json:"environment"`
-	Location    *string `json:"location"`
+	Location    *string `json:"location,omitempty"`
 	Version     string  `json:"version"`
+}
+
+type Query struct {
 }
 
 type Version struct {
@@ -46,17 +53,17 @@ type Version struct {
 }
 
 type VersionFilter struct {
-	Application *string `json:"application"`
-	Environment *string `json:"environment"`
-	Location    *string `json:"location"`
-	Day         *string `json:"day"`
+	Application *string `json:"application,omitempty"`
+	Environment *string `json:"environment,omitempty"`
+	Location    *string `json:"location,omitempty"`
+	Day         *string `json:"day,omitempty"`
 }
 
 type VersionOrderByInput struct {
-	Application *Sort `json:"application"`
-	Environment *Sort `json:"environment"`
-	Location    *Sort `json:"location"`
-	Timestamp   *Sort `json:"timestamp"`
+	Application *Sort `json:"application,omitempty"`
+	Environment *Sort `json:"environment,omitempty"`
+	Location    *Sort `json:"location,omitempty"`
+	Timestamp   *Sort `json:"timestamp,omitempty"`
 }
 
 type Sort string
@@ -83,7 +90,7 @@ func (e Sort) String() string {
 	return string(e)
 }
 
-func (e *Sort) UnmarshalGQL(v interface{}) error {
+func (e *Sort) UnmarshalGQL(v any) error {
 	str, ok := v.(string)
 	if !ok {
 		return fmt.Errorf("enums must be strings")
@@ -97,5 +104,19 @@ func (e *Sort) UnmarshalGQL(v interface{}) error {
 }
 
 func (e Sort) MarshalGQL(w io.Writer) {
-	fmt.Fprint(w, strconv.Quote(e.String()))
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *Sort) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e Sort) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }

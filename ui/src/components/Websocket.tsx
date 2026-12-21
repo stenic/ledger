@@ -22,7 +22,6 @@ const Websockets = () => {
     },
   });
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     let current: any;
     if (lastMessage && lastMessage !== current) {
@@ -43,7 +42,7 @@ const Websockets = () => {
       }
       current = lastMessage;
     }
-  }, [lastMessage]);
+  }, [lastMessage, enqueueSnackbar, queryClient]);
 
   return <></>;
 };

@@ -70,7 +70,7 @@ func (c *LedgerClient) PostNewVersion(app, location, env, version string) error 
 	}
 
 	if len(resp.Errors) > 0 {
-		return fmt.Errorf(resp.Errors.Error())
+		return fmt.Errorf("%s", resp.Errors.Error())
 	}
 
 	return err

@@ -9,7 +9,7 @@ export const Timeline = ({
   data: any;
   clickHandler?: (datum: any, event: React.MouseEvent) => void;
 }) => {
-  if (data.length == 0) {
+  if (data.length === 0) {
     return <div>No data</div>;
   }
   return (
