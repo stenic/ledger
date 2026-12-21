@@ -12,7 +12,9 @@ import (
 	"github.com/bombsimon/logrusr/v4"
 	"k8s.io/apimachinery/pkg/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
+	ctrlcache "sigs.k8s.io/controller-runtime/pkg/cache"
 	"sigs.k8s.io/controller-runtime/pkg/healthz"
+	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 )
 
 var (
@@ -39,13 +41,14 @@ func Run(opts Options) {
 	ctrl.SetLogger(logrusr.New(logrus.StandardLogger()))
 	mgrOpts := ctrl.Options{
 		Scheme:                  scheme,
-		MetricsBindAddress:      ":8082",
-		Port:                    9443,
+		Metrics:                 metricsserver.Options{BindAddress: ":8082"},
 		HealthProbeBindAddress:  ":8081",
-		Namespace:               opts.Namespaces,
 		LeaderElection:          opts.LeaderElection,
 		LeaderElectionID:        "ledger.stenic.io",
 		LeaderElectionNamespace: opts.LeaderElectionNamespace,
+	}
+	if opts.Namespaces != "" {
+		mgrOpts.Cache = ctrlcache.Options{DefaultNamespaces: map[string]ctrlcache.Config{opts.Namespaces: {}}}
 	}
 	mgr, err := ctrl.NewManager(ctrl.GetConfigOrDie(), mgrOpts)
 	if err != nil {

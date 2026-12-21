@@ -11,7 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 import Header from "../../components/Header";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSnackbar } from "notistack";
 import { useTranslation } from "react-i18next";
 import i18n from "i18next";
@@ -56,7 +56,7 @@ const NotificationForm = () => {
     }
   }, []);
 
-  const notificationStorage = async (enabled: boolean) => {
+  const notificationStorage = useCallback(async (enabled: boolean) => {
     if (enabled) {
       switch (Notification.permission) {
         case "default":
@@ -74,11 +74,11 @@ const NotificationForm = () => {
       "setting.notification.enabled",
       enabled ? "granted" : "denield"
     );
-  };
+  }, [enqueueSnackbar]);
 
   useEffect(() => {
     notificationStorage(notificationEnabled);
-  }, [notificationEnabled]);
+  }, [notificationEnabled, notificationStorage]);
 
   const handleNotificationSetting: (
     event: React.SyntheticEvent,

@@ -40,7 +40,7 @@ const Dashboard = () => {
     }) => {
       setParams({ ...params, ...filters });
     },
-    [params]
+    [params, setParams]
   );
 
   const { data, isLoading } = useGqlQuery(

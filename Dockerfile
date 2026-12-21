@@ -1,4 +1,4 @@
-FROM golang:1.20 AS build-server
+FROM golang:1.27 AS build-server
 
 WORKDIR /workspace
 COPY ./go.* .
@@ -11,7 +11,7 @@ RUN go test ./... && go vet ./...
 RUN CGO_ENABLED=1 GOOS=linux go build -a -o ledger ./cmd/ledger
 
 
-FROM node:alpine AS build-ui
+FROM node:24-alpine AS build-ui
 
 WORKDIR /workspace
 COPY ./ui/package*.json .

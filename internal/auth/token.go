@@ -55,7 +55,7 @@ func RefreshToken(tknStr string) (string, error) {
 	// In this case, a new token will only be issued if the old token is within
 	// 30 seconds of expiry. Otherwise, return a bad request status
 	if time.Until(claims.ExpiresAt.Time) > 30*time.Second {
-		return "", fmt.Errorf(http.StatusText(http.StatusBadRequest))
+		return "", fmt.Errorf("%s", http.StatusText(http.StatusBadRequest))
 	}
 
 	// Now, create a new token for the current use, with a renewed expiration time
@@ -81,7 +81,7 @@ func ValidateToken(token string) (*Claims, error) {
 		return nil, err
 	}
 	if !tkn.Valid {
-		return nil, fmt.Errorf(http.StatusText(http.StatusUnauthorized))
+		return nil, fmt.Errorf("%s", http.StatusText(http.StatusUnauthorized))
 	}
 
 	switch claims.Issuer {
