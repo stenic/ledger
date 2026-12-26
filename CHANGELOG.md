@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.4](https://github.com/stenic/ledger/compare/v1.13.3...v1.13.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @date-io/moment to v3 ([#940](https://github.com/stenic/ledger/issues/940)) ([4dc5534](https://github.com/stenic/ledger/commit/4dc55340f0da1e6fcea0608ca5a85a9e97c343b2))
+* **deps:** update dependency graphql-request to v7 ([#942](https://github.com/stenic/ledger/issues/942)) ([90687e5](https://github.com/stenic/ledger/commit/90687e5fb23fbeefe324e6bc8339a15adf456956))
+* **deps:** update dependency http-proxy-middleware to v4 ([#943](https://github.com/stenic/ledger/issues/943)) ([e1ba711](https://github.com/stenic/ledger/commit/e1ba711d5513d75f91a39f89ecb7f15cfd42f3b6))
+* **deps:** update dependency i18next-http-backend to v4 [security] ([#881](https://github.com/stenic/ledger/issues/881)) ([f353a45](https://github.com/stenic/ledger/commit/f353a45838d665265cc55161cfd292f5ea3ab975))
+
 ## [1.13.3](https://github.com/stenic/ledger/compare/v1.13.2...v1.13.3) (2023-02-09)
 
 

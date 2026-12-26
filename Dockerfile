@@ -17,7 +17,7 @@ WORKDIR /workspace
 COPY ./ui/package*.json .
 RUN npm ci
 ADD ./ui/ .
-RUN npm run build
+RUN CI=true npm test && npm run build
 
 
 FROM alpine AS downloader
