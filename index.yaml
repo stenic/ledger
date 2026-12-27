@@ -2,6 +2,26 @@ apiVersion: v1
 entries:
   ledger:
   - apiVersion: v2
+    appVersion: 1.13.7
+    created: "2026-12-27T00:33:32.442153148Z"
+    description: A Helm chart for Kubernetes
+    digest: f63cffcdd170bbbfb16584582f9dfc51026e802cbbb5101ef4b015ffc6e0cda6
+    home: https://github.com/stenic/ledger/tree/main/charts/ledger
+    icon: https://raw.githubusercontent.com/stenic/ledger/gh-pages/images/logo.png
+    keywords:
+    - dashboard
+    - deployment
+    maintainers:
+    - email: dries@stenic.io
+      name: Stenic
+    name: ledger
+    sources:
+    - https://github.com/stenic/ledger
+    type: application
+    urls:
+    - https://github.com/stenic/ledger/releases/download/ledger-0.16.7/ledger-0.16.7.tgz
+    version: 0.16.7
+  - apiVersion: v2
     appVersion: 1.13.6
     created: "2026-12-27T00:22:28.34193962Z"
     description: A Helm chart for Kubernetes
@@ -1281,4 +1301,4 @@ entries:
     urls:
     - https://github.com/stenic/ledger/releases/download/ledger-0.3.0/ledger-0.3.0.tgz
     version: 0.3.0
-generated: "2026-12-27T00:22:28.342360075Z"
+generated: "2026-12-27T00:33:32.442727466Z"
