@@ -8,7 +8,7 @@ require (
 	github.com/bombsimon/logrusr/v4 v4.2.0
 	github.com/gin-contrib/gzip v1.2.11
 	github.com/gin-contrib/static v1.1.11
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 	github.com/go-sql-driver/mysql v1.11.0
 	github.com/gobwas/ws v1.6.1
 	github.com/golang-jwt/jwt/v4 v4.5.2
