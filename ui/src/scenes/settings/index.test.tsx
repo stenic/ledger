@@ -51,3 +51,23 @@ test("renders translations and follows a language change", async () => {
   expect(await screen.findByText("Applicatie instellingen")).toBeInTheDocument();
   expect(localStorage.getItem("setting.language")).toBe("nl");
 });
+
+test("shows a snackbar when browser notifications are blocked", async () => {
+  localStorage.removeItem("setting.notification.enabled");
+  (window as any).Notification.permission = "denied";
+  render(
+    <Suspense fallback="loading">
+      <SnackbarProvider maxSnack={3}>
+        <Settings />
+      </SnackbarProvider>
+    </Suspense>
+  );
+
+  const toggle = await screen.findByRole("checkbox");
+  await userEvent.click(toggle);
+
+  expect(
+    await screen.findByText("Cannot enable notifications!")
+  ).toBeInTheDocument();
+  expect(toggle).not.toBeChecked();
+});
