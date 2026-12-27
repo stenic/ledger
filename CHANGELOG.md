@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.7](https://github.com/stenic/ledger/compare/v1.13.6...v1.13.7) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** update dependency notistack to v3 ([#948](https://github.com/stenic/ledger/issues/948)) ([f6d9b6c](https://github.com/stenic/ledger/commit/f6d9b6cfdcb6b333fb3b2cf9c0c7ff242350ceaf)), closes [#944](https://github.com/stenic/ledger/issues/944) [#945](https://github.com/stenic/ledger/issues/945) [#941](https://github.com/stenic/ledger/issues/941) [#941](https://github.com/stenic/ledger/issues/941) [#945](https://github.com/stenic/ledger/issues/945) [#944](https://github.com/stenic/ledger/issues/944) [#947](https://github.com/stenic/ledger/issues/947)
+
 ## [1.13.6](https://github.com/stenic/ledger/compare/v1.13.5...v1.13.6) (2026-12-27)
 
 
