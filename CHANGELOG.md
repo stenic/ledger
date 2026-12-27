@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.5](https://github.com/stenic/ledger/compare/v1.13.4...v1.13.5) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @types/jest to v30 ([#941](https://github.com/stenic/ledger/issues/941)) ([79610ec](https://github.com/stenic/ledger/commit/79610ec4bf8dcd6a658f5b4edf7d28afe052ef29))
+* **deps:** update dependency i18next-browser-languagedetector to v8 ([#945](https://github.com/stenic/ledger/issues/945)) ([fb98414](https://github.com/stenic/ledger/commit/fb98414f67c5886369d3e4510b497322b70ac65f))
+* **deps:** update module github.com/gin-gonic/gin to v1.13.0 ([#944](https://github.com/stenic/ledger/issues/944)) ([4cfcdda](https://github.com/stenic/ledger/commit/4cfcddaca386cb2866dcbaf4e5c3ae606f277b56))
+
 ## [1.13.4](https://github.com/stenic/ledger/compare/v1.13.3...v1.13.4) (2026-12-26)
 
 
