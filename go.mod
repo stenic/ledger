@@ -6,7 +6,7 @@ require (
 	github.com/99designs/gqlgen v0.17.98
 	github.com/auth0/go-jwt-middleware/v2 v2.3.2
 	github.com/bombsimon/logrusr/v4 v4.2.0
-	github.com/gin-contrib/gzip v1.2.11
+	github.com/gin-contrib/gzip v1.2.12
 	github.com/gin-contrib/static v1.1.11
 	github.com/gin-gonic/gin v1.13.0
 	github.com/go-sql-driver/mysql v1.11.0
