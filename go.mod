@@ -12,6 +12,7 @@ require (
 	github.com/go-sql-driver/mysql v1.11.0
 	github.com/gobwas/ws v1.6.1
 	github.com/golang-jwt/jwt/v4 v4.5.2
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/golang-migrate/migrate/v4 v4.20.1
 	github.com/google/uuid v1.6.0
 	github.com/hashicorp/go-retryablehttp v0.7.8
