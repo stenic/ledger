@@ -42,7 +42,7 @@
     "react-use-websocket": "^4.2.0",
     "typescript": "^5.9.3",
     "use-url-search-params": "^2.5.1",
-    "web-vitals": "^3.0.0"
+    "web-vitals": "^6.0.0"
   },
   "dummy": {
     "react-highlight.js": "^1.0.7"
